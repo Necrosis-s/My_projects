@@ -21,34 +21,7 @@ Host homelab    HostName 100.x.x.x    User user    Port 22    IdentityFile ~/.ss
 sudo ufw default deny incomingsudo ufw default allow outgoingsudo ufw allow in on tailscale0 to any port 22 proto tcpsudo ufw enable
 
 ### 3. Личное облако Nextcloud + PostgreSQL в Docker
-●	Собрала связку из контейнеров nextcloud и db (postgres:15-alpine) в docker-compose.yml с подключением по внутреннему имени сервиса db и сохранением данных в томах db_data и nextcloud_data.
-services:
-  db:
-    image: postgres:15-alpine
-    restart: always
-    volumes:
-      - db_data:/var/lib/postgresql/data
-    environment:
-      - POSTGRES_DB=nextcloud
-      - POSTGRES_USER=nextcloud
-      - POSTGRES_PASSWORD=***
-  nextcloud:
-    image: nextcloud:latest
-    restart: always
-    ports:
-      - "8080:80"
-    volumes:
-      - nextcloud_data:/var/www/html
-    environment:
-      - POSTGRES_HOST=db
-      - POSTGRES_DB=nextcloud
-      - POSTGRES_USER=nextcloud
-      - POSTGRES_PASSWORD=***
-    depends_on:
-      - db
-volumes:
-  db_data:
-  nextcloud_data:
+●	Собрала связку из контейнеров nextcloud и db (postgres:15-alpine) в [[docker-compose.yml]] с подключением по внутреннему имени сервиса db и сохранением данных в томах db_data и nextcloud_data.
 
 ### Что дальше развиваю в проекте
 Планирую добавить обратный прокси Nginx с HTTPS, настроить регулярные бэкапы и подключить базовый мониторинг, а также продолжать практику с SQL и диагностикой в Linux.
