@@ -16,9 +16,8 @@
 Host homelab    HostName 100.x.x.x    User user    Port 22    IdentityFile ~/.ssh/id_ed25519    LocalForward 9000 127.0.0.1:8080
 
 ### 2. Защита сервера
-●	Закрыла входящий трафик по умолчанию в UFW и разрешила доступ к SSH и нужным портам только через интерфейс tailscale0.
+●	Закрыла входящий трафик по умолчанию в [UFW](./security/ufw_rules.txt) и разрешила доступ к SSH и нужным портам только через интерфейс tailscale0.
 ●	Включила Fail2ban для автоматической блокировки IP-адресов при неудачных попытках авторизации.
-sudo ufw default deny incomingsudo ufw default allow outgoingsudo ufw allow in on tailscale0 to any port 22 proto tcpsudo ufw enable
 
 ### 3. Личное облако Nextcloud + PostgreSQL в Docker
 ●	Собрала связку из контейнеров nextcloud и db (postgres:15-alpine) в [docker-compose.yml](./nextcloud/docker-compose.yml) с подключением по внутреннему имени сервиса db и сохранением данных в томах db_data и nextcloud_data.
