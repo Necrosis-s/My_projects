@@ -1,0 +1,7 @@
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow in on tailscale0 to any port 22 proto tcp  # SSH
+sudo ufw allow in on tailscale0 to any port 8080 proto tcp  # Nextcloud
+sudo ufw allow in on tailscale0 to any port 51821 proto tcp  # Wireguard
+sudo ufw enable
+sudo ufw status verbose
